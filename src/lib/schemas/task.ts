@@ -25,6 +25,7 @@ export type TaskStatus = z.infer<typeof TaskStatus>;
 export const NewTaskSchema = TaskSchema.omit({ id: true, createdAt: true });
 export type NewTaskInput = z.infer<typeof NewTaskSchema>;
 
+
 export const UpdateTaskSchema = NewTaskSchema.partial().extend({
 	id: z.string().min(1)
 });
