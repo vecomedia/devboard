@@ -1,0 +1,58 @@
+[
+  {
+    "id": "3980c1c6-bcb0-43a0-9ec5-d4f6c7ca522d",
+    "name": "ChatArcade",
+    "type": "Product",
+    "status": "In Progress",
+    "goal": "Build a secure Twitch Extension experience where viewers can play Rock Paper Scissors in-channel, with chat and a separate Game Service supporting the game flow.",
+    "problem": "The experience spans Twitch chat, an authorized Extension panel, Twitch identity sharing, and a backend Game Service. The integration must keep player identity, channel-scoped matches, and unrevealed moves consistent.",
+    "audience": "Primary: Twitch viewers who want to play without leaving a channel, and broadcasters who host the game. Secondary: developers maintaining the SvelteKit Extension, Game Service, and shared game logic.",
+    "mvpScope": "[x] Extension panel and authorization flow implemented\n[x] Game Service verifies Extension JWTs server-side; secret stays backend-only\n[x] Active duels are scoped to the viewer and channel; opponent move stays hidden until resolution\n[x] Panel supports move submission and polls the service\n[ ] Confirm the configured Panel URL in Twitch Developer Console (/game vs /panel.html)\n[ ] Run a fresh end-to-end test inside Twitch: authorization, identity sharing, duel, moves, and result\n[ ] Record current test/review status before publishing project claims",
+    "successCriteria": "A viewer can complete a duel inside Twitch; the service authorizes only the correct viewer and channel; the opponent move is not exposed before completion; refreshed authorization resumes requests safely; setup and evidence are documented without credentials.",
+    "documentationTopics": "Case study structure (based on MediSchedule): context and problem; target users and scope; architecture (SvelteKit panel, Game Service, shared game-core); authorization and match flow; key decisions and trade-offs; test evidence and current limitations; roadmap and lessons learned.\n\nBlog topics: panel lifecycle and route choice; JWT trust boundary; identity sharing; chat adapter; privacy-safe duel state; viewer-scoped polling; local HTTPS testing. Confirm the configured Twitch Panel URL and current release status before publication; redact secrets and user identifiers.",
+    "parentId": null,
+    "createdAt": "2026-12-03T13:45:26.584Z"
+  },
+  {
+    "id": "8305ca24-b1a2-4cc6-9d9f-1e1a438e4ea5",
+    "name": "Extension Panel & Twitch Authorization",
+    "type": "Product",
+    "status": "In Progress",
+    "goal": "Deliver the playable Rock Paper Scissors experience inside Twitch and make authorization states understandable to viewers.",
+    "problem": "The panel must be loaded in Twitch to receive Extension context; a standalone browser page cannot prove the real Twitch authorization flow.",
+    "audience": "Twitch viewers, broadcasters, and developers maintaining the SvelteKit Extension.",
+    "mvpScope": "[x] Extension Helper is included in the app shell\n[x] Panel authorization supplies a short-lived Extension JWT to the client\n[x] Panel submits moves through the Game Service\n[x] Identity sharing is requested where needed to match a viewer\n[ ] Resolve the configured Panel Viewer URL: README says /panel.html while recent project notes mention /game\n[ ] Run a fresh in-Twitch smoke test for authorization, identity sharing, and a complete duel",
+    "successCriteria": "The configured Twitch panel route renders in Twitch; authorization and identity-sharing states are clear; authenticated viewers can submit their own moves; a standalone browser check is not treated as an end-to-end pass.",
+    "documentationTopics": "Record the final Twitch route and console configuration; document Helper callback timing, authorization and identity-sharing states, and a redacted in-Twitch smoke-test result.",
+    "parentId": "3980c1c6-bcb0-43a0-9ec5-d4f6c7ca522d",
+    "createdAt": "2026-12-03T13:45:45.658Z"
+  },
+  {
+    "id": "d98d44d4-6b4e-45cd-b9e9-0d723a9a64e4",
+    "name": "Game Service & Duel Lifecycle",
+    "type": "Product",
+    "status": "In Progress",
+    "goal": "Keep match authorization, player visibility, chat commands, and duel state consistent across channels and concurrent viewers.",
+    "problem": "A valid panel request must be tied to the correct signed-in viewer and channel; game state must not reveal the opponent move early.",
+    "audience": "Players, broadcasters, and developers working on the Game Service and shared game-core package.",
+    "mvpScope": "[x] Game Service verifies the Extension JWT with a backend-only secret\n[x] Duels are partitioned by Twitch channel and looked up for the authenticated player\n[x] Public duel state hides the opponent move until resolution\n[x] Panel polling uses the project-configured interval; 401 pauses retries until fresh authorization\n[x] Chat commands and panel moves use shared game orchestration\n[ ] Re-run focused tests and a two-viewer end-to-end check; record exact results",
+    "successCriteria": "Requests are verified server-side; viewers only receive their own match and allowed state; unresolved opponent choices are absent from responses; authorization refresh and concurrent matches behave as documented.",
+    "documentationTopics": "Capture the trust boundary, identity-sharing prerequisite, channel/player-scoped lookup, public duel response shape, polling/401 behavior, and chat-versus-panel responsibilities. Never record real JWTs, IDs, or secrets.",
+    "parentId": "3980c1c6-bcb0-43a0-9ec5-d4f6c7ca522d",
+    "createdAt": "2026-12-03T13:45:47.432Z"
+  },
+  {
+    "id": "f51f21da-9ff9-4013-a089-6aed1572c686",
+    "createdAt": "2026-12-03T13:45:49.396Z",
+    "name": "Case Study & Project Documentation",
+    "type": "Content",
+    "status": "In Progress",
+    "goal": "Create a fact-based ChatArcade case study and reusable project documentation modeled on the MediSchedule case-study structure.",
+    "problem": "Implementation decisions and test evidence are spread across the README, source code, project notes, and blog-series plan; a single narrative should distinguish verified behavior from assumptions.",
+    "audience": "Developers learning Twitch Extensions, SvelteKit, secure API boundaries, and project delivery; portfolio reviewers.",
+    "mvpScope": "[x] README documents local setup and key Extension security boundaries\n[x] Blog-series plan outlines seven technical story topics\n[x] Draft a first case-study outline; validate details and add test evidence before publication\n[ ] Confirm primary panel URL and current Twitch review/release status\n[ ] Run and record a fresh end-to-end test before stating current validation results\n[ ] Add a system-context or request-flow diagram and only redacted screenshots",
+    "successCriteria": "The case study matches current code and fresh test results; uncertain facts are labeled; the project is described as in development unless verified otherwise; all credentials and identifying data are excluded.",
+    "documentationTopics": "Case-study outline: project overview and problem; target users and jobs; scope and delivery; SvelteKit panel, Game Service, and shared game-core architecture; Extension JWT and identity-sharing decisions; privacy-safe duel state and polling; validation and limitations; roadmap and lessons. Blog topics: panel lifecycle, JWT trust, identity sharing, chat adapter, privacy-safe state, viewer-scoped polling, and local HTTPS.",
+    "parentId": "3980c1c6-bcb0-43a0-9ec5-d4f6c7ca522d"
+  }
+]
